@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para mi ratita ♡</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(
+        160deg,
+        #ffe4ef,
+        #ffc5dc,
+        #f9a8d0
+      );
+      font-family: Georgia, serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #a83e70;
+    }
+
+    .card {
+      width: 88%;
+      max-width: 380px;
+      padding: 35px 20px;
+      text-align: center;
+      background: rgba(255,255,255,0.75);
+      border: 2px solid white;
+      border-radius: 25px;
+      box-shadow: 0 10px 35px #d66c9c55;
+      z-index: 2;
+    }
+
+    .tree {
+      font-size: 75px;
+      margin-bottom: 10px;
+      animation: latido 2s infinite;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background: #ed83b1;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px #d66c9c66;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      animation: flotar 6s linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    @keyframes flotar {
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes latido {
+      50% {
+        transform: scale(1.1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="tree">🎄</div>
+
+    <h1>Para mi ratita ♡</h1>
+
+    <p>
+      Esta Navidad tengo una pequeña
+      sorpresa para ti...
+      <br>
+      La hice pensando en ti. 💗
+    </p>
+
+    <button onclick="sorpresa()">
+      Abrir mi regalito 🎁
+    </button>
+  </div>
+
+  <script>
+    function sorpresa() {
+      document.querySelector(".card").innerHTML = `
+    <div class="tree">💗</div>
+
+    <h1>¡Holaaa, mi ratita!</h1>
+
+    <p>
+     Oli,por el momento esto es lo que pude hacer en 30,minutos...
+     perdón por todo enserio...te amo demasiado...
+     habeces no se porque..pero solo soy un idiota no tengo excusas
+      <br><br>
+      Te quiero mucho mi vida hermosa♥️👘
+      algún día podremos vernos e ir de paseo 
+      por todas partes 
+      <br><br>
+      ¿Estás lista para descubrirlo?
+    </p>
+
+    <button onclick="historia()">
+      ¡Quiero verlo!❤️
+    </button>
+  `;
+}
+
+function historia() {
+  alert("Aunque tenga que enfrentarme a mil destinos, jamás dejaré de creer en aquello que siento");
+    }
+
+    function crearCorazon() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (15 + Math.random() * 20) + "px";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(crearCorazon, 500);
+  </script>
+
+</body>
+</html>
